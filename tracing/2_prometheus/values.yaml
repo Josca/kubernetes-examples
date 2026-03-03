@@ -1,0 +1,33 @@
+kube-prometheus-stack:
+  kube-prometheus-stack:
+    prometheus:
+      prometheusSpec:
+        maximumStartupDurationSeconds: 300
+        storageSpec:
+          volumeClaimTemplate:
+            spec:
+              accessModes:
+                - ReadWriteOnce
+              resources:
+                requests:
+                  storage: 5Gi
+      ingress:
+        enabled: true
+        ingressClassName: nginx
+        hosts: ['prometheus.ubuntu-mirantis4']
+    grafana:
+      # default login - admin:prom-operator
+      ingress:
+        enabled: true
+        ingressClassName: nginx
+        hosts: ['grafana.ubuntu-mirantis4']
+      additionalDataSources:
+        - name: Loki
+          type: loki
+          access: proxy
+          url: http://loki.logging.svc.cluster.local:3100
+          isDefault: false
+        - name: Tempo
+          type: tempo
+          access: proxy
+          url: http://tempo.tracing.svc.cluster.local:3100
