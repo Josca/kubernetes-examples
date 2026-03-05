@@ -1,8 +1,8 @@
 apiVersion: v2
-name: example
-type: prometheus
+name: otel
+type: application
 version: 1.0.0
 dependencies:
-  - name: kube-prometheus-stack
-    version: 81.6.3
+  - name: opentelemetry-collector
+    version: 0.145.0
     repository: oci://ghcr.io/k0rdent/catalog/charts

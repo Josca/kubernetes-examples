@@ -1,0 +1,8 @@
+apiVersion: v2
+name: prometheus
+type: application
+version: 1.0.0
+dependencies:
+  - name: kube-prometheus-stack
+    version: 81.6.3
+    repository: oci://ghcr.io/k0rdent/catalog/charts

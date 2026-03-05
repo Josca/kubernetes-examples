@@ -1,0 +1,45 @@
+opentelemetry-collector:
+  opentelemetry-collector:
+    image:
+      repository: "otel/opentelemetry-collector-k8s"
+    mode: deployment
+    config:
+      receivers:
+        otlp:
+          protocols:
+            grpc:
+              endpoint: 0.0.0.0:4317 # Ensure it listens on all interfaces
+            # http:
+            #   endpoint: 0.0.0.0:4318
+      # processors:
+      #     batch: {} # Highly recommended for stability
+      exporters:
+        otlp:
+          endpoint: "tempo.tracing.svc.cluster.local:4317"
+          tls:
+            insecure: true
+        debug:
+          verbosity: basic # basic, normal, detailed
+      service:
+        telemetry:
+          metrics:
+            address: "0.0.0.0:8888"
+          logs: 
+            level: "info" 
+        pipelines:
+          traces:
+            receivers: [otlp]
+            # processors: [batch]
+            exporters: [otlp, debug]
+    ports:
+      otlp:
+        enabled: true
+        containerPort: 4317
+        servicePort: 4317
+        hostPort: 4317
+        protocol: TCP
+      metrics:
+        enabled: true
+        containerPort: 8888
+        servicePort: 8888
+        protocol: TCP

@@ -1,6 +1,6 @@
 apiVersion: v2
-name: example
-type: ingress-nginx
+name: ingress-nginx
+type: application
 version: 1.0.0
 dependencies:
   - name: ingress-nginx

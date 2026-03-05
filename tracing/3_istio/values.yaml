@@ -1,0 +1,20 @@
+istiod:
+  istiod:
+    meshConfig:
+      enableTracing: true
+      defaultProviders:
+        metrics:
+        - prometheus
+        tracing:
+        - otel
+      defaultConfig:
+        proxyLogLevel: debug
+        tracing:
+          provider:
+            name: otel
+          sampling: 100
+      extensionProviders:
+        - name: otel
+          opentelemetry:
+            service: otel-opentelemetry-collector.tracing.svc.cluster.local
+            port: 4317
