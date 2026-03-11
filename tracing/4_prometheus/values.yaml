@@ -13,7 +13,6 @@ kube-prometheus-stack:
                   storage: 5Gi
       ingress:
         enabled: true
-        ingressClassName: nginx
         hosts: ['prometheus.ubuntu-mirantis4']
     grafana:
       sidecar:
@@ -21,7 +20,6 @@ kube-prometheus-stack:
           httpMethod: GET
       ingress:
         enabled: true
-        ingressClassName: nginx
         hosts: ['grafana.ubuntu-mirantis4']
       additionalDataSources:
         - name: Tempo
