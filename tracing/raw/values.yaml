@@ -1,0 +1,20 @@
+raw:
+  raw:
+    resources:
+    - apiVersion: v1
+      kind: Namespace
+      metadata:
+        name: prometheus
+        labels:
+          istio-injection: enabled
+
+    - apiVersion: telemetry.istio.io/v1alpha1
+      kind: Telemetry
+      metadata:
+        name: mesh-tracing
+        namespace: istio-system
+      spec:
+        tracing:
+          - providers:
+              - name: otel
+            randomSamplingPercentage: 100

@@ -13,14 +13,14 @@ kube-prometheus-stack:
                   storage: 5Gi
       ingress:
         enabled: true
-        hosts: ['prometheus.ubuntu-mirantis4']
+        hosts: ['prometheus.local']
     grafana:
       sidecar:
         datasources:
           httpMethod: GET
       ingress:
         enabled: true
-        hosts: ['grafana.ubuntu-mirantis4']
+        hosts: ['']
       additionalDataSources:
         - name: Tempo
           type: tempo

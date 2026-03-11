@@ -1,0 +1,21 @@
+tempo:
+  tempo:
+    tempoConfig:
+      distributor:
+        receivers:
+          otlp:
+            protocols:
+              grpc:
+              http:
+      storage:
+        trace:
+          backend: local
+          local:
+            path: /var/tempo
+      metrics_generator:
+        registry:
+          external_labels:
+            source: tempo
+    persistence:
+      enabled: true
+      size: 2Gi
